@@ -7,12 +7,13 @@ import { cardInterpretations, type CardInterpretation } from "@/data/cardInterpr
 import { cardImages } from "@/assets/cards";
 import { elementInfo, getPlanetaryResonance } from "@/data/cosmicWeather";
 import AffiliateLinks from "@/components/oracle/AffiliateLinks";
+import { resolveCardSlug } from "@/data/cardRoutes";
 
 const CardDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
 
   const data = useMemo(() => {
-    const entry = Object.entries(cardInterpretations).find(([, interp]) => interp.slug === slug);
+    const entry = resolveCardSlug(slug);
     if (!entry) return null;
     const cardId = parseInt(entry[0]);
     const card = majorArcana.find((c) => c.id === cardId);

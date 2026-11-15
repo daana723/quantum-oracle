@@ -1,6 +1,7 @@
 import React, { useCallback, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, RotateCcw, Plus, X, Check } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { randomInt } from "@/lib/quantumEntropy";
 import QuantumEntropyBadge from "./QuantumEntropyBadge";
 import { getLastEntropySource, type EntropySource } from "@/lib/quantumEntropy";
@@ -83,7 +84,13 @@ const UnstickFlow: React.FC = () => {
   }, []);
 
   const canAdvance =
-    step === 0 ? topic.trim().length > 0 : step === 1 ? options.length > 0 : step === 2 ? !!loop : true;
+    step === 0 ? topic.trim().length > 0 : step === 2 ? !!loop : true;
+
+  const advance = () => {
+    if (!canAdvance) return;
+    if (step === 1) addOption();
+    setStep((s) => Math.min(3, s + 1));
+  };
 
   if (committed) {
     return (
@@ -274,13 +281,14 @@ const UnstickFlow: React.FC = () => {
           <ArrowLeft className="h-4 w-4" /> Back
         </button>
         {step < 3 && (
-          <button
-            onClick={() => setStep((s) => Math.min(3, s + 1))}
+          <Button
+            variant="outline"
+            onClick={advance}
             disabled={!canAdvance}
             className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full font-display text-sm tracking-wide border border-gold/50 text-gold hover:bg-gold/10 disabled:opacity-40 transition-all"
           >
             Next <ArrowRight className="h-4 w-4" />
-          </button>
+          </Button>
         )}
       </div>
 

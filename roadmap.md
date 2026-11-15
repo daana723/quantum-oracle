@@ -1,4 +1,7 @@
 # Current tasks
+- [x] Restore original artwork while preserving the newer deck for rollback.
+- [x] Fix interpretation links, including older saved card URLs.
+- [x] Fix Unstick progression with typed or no options and verify both paths.
 - [x] Brighten the burgundy background and enlarge reading prose.
 - [x] Add birth minutes, offline town lookup and location-aware Rising calculations.
 - [x] Test birth-time rules and verify the updated chart in the app.

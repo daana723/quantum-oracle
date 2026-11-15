@@ -9,6 +9,7 @@ import { cardImages } from "@/assets/cards";
 import { Button } from '@/components/ui/button';
 import BirthLocationInput from '@/components/oracle/BirthLocationInput';
 import type { BirthLocation } from '@/lib/birthLocation';
+import { getCardSlug } from '@/data/cardRoutes';
 
 const BirthChart: React.FC = () => {
   const stored = useMemo(() => loadBirthData(), []);
@@ -281,11 +282,12 @@ const BirthChart: React.FC = () => {
                   <div className="flex flex-wrap justify-center gap-3">
                     {chart.personalCards.map((cardId) => {
                       const card = majorArcana.find((c) => c.id === cardId);
-                      if (!card) return null;
+                      const slug = getCardSlug(cardId);
+                      if (!card || !slug) return null;
                       return (
                         <Link
                           key={cardId}
-                          to={`/cards/${card.name.toLowerCase().replace(/\s+/g, "-").replace("the-", "")}`}
+                          to={`/cards/${slug}`}
                           className="flex flex-col items-center gap-1 group"
                         >
                           <div className="w-16 h-24 rounded overflow-hidden border border-gold/20 group-hover:border-gold/50 transition-colors">
