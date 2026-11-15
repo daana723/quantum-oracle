@@ -32,6 +32,7 @@ import {
   type ThemeType,
   type TarotCard,
 } from "@/data/tarotCards";
+import { getDeck, getDeckMode, setDeckMode, type DeckMode } from "@/data/fullDeck";
 import { getCurrentCosmicWeather } from "@/data/cosmicWeather";
 import { type SpreadType, getCardCount } from "@/data/spreadMeanings";
 import {
@@ -54,6 +55,7 @@ const OracleScreen: React.FC = () => {
   const [selectedTheme, setSelectedTheme] = useState<ThemeType | null>(null);
   const [customIntent, setCustomIntent] = useState("");
   const [spreadType, setSpreadType] = useState<SpreadType>("single");
+  const [deckMode, setDeckModeState] = useState<DeckMode>(getDeckMode);
   const [primaryCard, setPrimaryCard] = useState<TarotCard | null>(null);
   const [echoCards, setEchoCards] = useState<TarotCard[]>([]);
   const [spreadCards, setSpreadCards] = useState<TarotCard[]>([]);
@@ -108,7 +110,7 @@ const OracleScreen: React.FC = () => {
         // Draw N unique cards for the spread
         const drawn: TarotCard[] = [];
         for (let i = 0; i < cardCount; i++) {
-          const card = await selectCardWithIntent(intent, drawn.map((c) => c.id));
+          const card = await selectCardWithIntent(intent, drawn.map((c) => c.id), getDeck(deckMode));
           drawn.push(card);
         }
         setEntropySource(getLastEntropySource());
@@ -118,8 +120,8 @@ const OracleScreen: React.FC = () => {
 
         saveReading(selectedTheme, customIntent || null, drawn[0], drawn.slice(1), spreadType);
       } else {
-        const primary = await selectCardWithIntent(intent);
-        const echoes = await selectEchoCards(primary, intent, 2);
+        const primary = await selectCardWithIntent(intent, [], getDeck(deckMode));
+        const echoes = await selectEchoCards(primary, intent, 2, getDeck(deckMode));
         setEntropySource(getLastEntropySource());
         setPrimaryCard(primary);
         setEchoCards(echoes);
@@ -133,7 +135,7 @@ const OracleScreen: React.FC = () => {
         setState("revealed");
       }, 800);
     }, 700);
-  }, [state, selectedTheme, customIntent, spreadType, saveReading, consumeReading]);
+  }, [state, selectedTheme, customIntent, spreadType, deckMode, saveReading, consumeReading]);
 
 
   const handleNewReading = useCallback(() => {
@@ -413,6 +415,22 @@ const OracleScreen: React.FC = () => {
 
                 {/* Spread selector */}
                 <SpreadSelector selected={spreadType} onSelect={setSpreadType} />
+
+                {/* Deck selector: Major Arcana (default) or full 78-card deck */}
+                <div role="radiogroup" aria-label="Deck" className="flex justify-center gap-2 font-display text-xs tracking-wider">
+                  {([["major", "Major Arcana · 22"], ["full", "Full deck · 78"]] as const).map(([m, label]) => (
+                    <button
+                      key={m}
+                      type="button"
+                      role="radio"
+                      aria-checked={deckMode === m}
+                      onClick={() => { setDeckMode(m); setDeckModeState(m); }}
+                      className={`px-3 py-1.5 rounded-full border transition-colors ${deckMode === m ? "border-gold text-gold bg-gold/10" : "border-gold/20 text-gold/50 hover:text-gold/80"}`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
 
                 <button
                   onClick={handleProceedToCard}

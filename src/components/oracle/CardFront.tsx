@@ -16,7 +16,7 @@ const CardFront: React.FC<CardFrontProps> = ({
   onEchoClick 
 }) => {
   const isEcho = size === "echo";
-  const cardImage = cardImages[card.id];
+  const cardImage = card.image ?? cardImages[card.id];
 
   const sizeClasses = isEcho
     ? "w-32 h-48 md:w-36 md:h-54 cursor-pointer hover:scale-105 transition-transform"

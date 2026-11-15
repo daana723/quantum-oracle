@@ -11,6 +11,9 @@ export interface TarotCard {
   planetaryRuler: string;
   element: 'fire' | 'water' | 'air' | 'earth' | 'spirit';
   zodiacAssociation?: string;
+  /** Set for Minor Arcana cards in the optional full deck. */
+  image?: string;
+  arcana?: 'major' | 'minor';
 }
 
 export const majorArcana: TarotCard[] = [
@@ -284,9 +287,10 @@ export type ThemeType = keyof typeof themeCardWeights;
 
 export async function selectCardWithIntent(
   intent: ThemeType | string | null,
-  excludeIds: number[] = []
+  excludeIds: number[] = [],
+  deck: TarotCard[] = majorArcana
 ): Promise<TarotCard> {
-  const availableCards = majorArcana.filter((card) => !excludeIds.includes(card.id));
+  const availableCards = deck.filter((card) => !excludeIds.includes(card.id));
 
   if (!intent || !themeCardWeights[intent as ThemeType]) {
     // Pure random selection, seeded by quantum entropy when available
@@ -319,13 +323,14 @@ export async function selectCardWithIntent(
 export async function selectEchoCards(
   primaryCard: TarotCard,
   intent: ThemeType | string | null,
-  count: number = 2
+  count: number = 2,
+  deck: TarotCard[] = majorArcana
 ): Promise<TarotCard[]> {
   const echoes: TarotCard[] = [];
   const excludeIds = [primaryCard.id];
 
   for (let i = 0; i < count; i++) {
-    const echo = await selectCardWithIntent(intent, excludeIds);
+    const echo = await selectCardWithIntent(intent, excludeIds, deck);
     echoes.push(echo);
     excludeIds.push(echo.id);
   }

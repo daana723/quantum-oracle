@@ -54,7 +54,7 @@ const ShareableReading: React.FC<ShareableReadingProps> = ({ primaryCard, echoCa
     ctx.fillText("✧ Victorian Quantum Veil ✧", w / 2, 130);
 
     // Load and draw primary card image
-    const cardImg = cardImages[primaryCard.id];
+    const cardImg = (primaryCard.image ?? cardImages[primaryCard.id]);
     if (cardImg) {
       const img = new Image();
       img.crossOrigin = "anonymous";
@@ -170,7 +170,7 @@ const ShareableReading: React.FC<ShareableReadingProps> = ({ primaryCard, echoCa
       let echoX = (w - totalEchoWidth) / 2;
 
       for (const echo of echoCards) {
-        const echoImg = cardImages[echo.id];
+        const echoImg = (echo.image ?? cardImages[echo.id]);
         if (echoImg) {
           const img = new Image();
           img.crossOrigin = "anonymous";
