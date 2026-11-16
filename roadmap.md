@@ -1,4 +1,6 @@
 # Current tasks
+- [x] Add synchronized Settings and oracle deck controls with remembered preference.
+- [x] Verify an actual Minor card reading and request publication of the full-deck build.
 - [x] Restore original artwork while preserving the newer deck for rollback.
 - [x] Fix interpretation links, including older saved card URLs.
 - [x] Fix Unstick progression with typed or no options and verify both paths.

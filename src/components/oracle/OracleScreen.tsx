@@ -1,8 +1,10 @@
 import React, { useState, useCallback, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { History, Info, Sparkles, Sun, BarChart3, Moon, User, LayoutGrid, Calendar, Bell, Download } from "lucide-react";
+import { History, Info, Sparkles, Sun, BarChart3, Moon, User, LayoutGrid, Calendar, Settings, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import CardBack from "@/components/oracle/CardBack";
 import IntentSelector from "@/components/oracle/IntentSelector";
 import SpreadSelector from "@/components/oracle/SpreadSelector";
@@ -56,6 +58,10 @@ const OracleScreen: React.FC = () => {
   const [customIntent, setCustomIntent] = useState("");
   const [spreadType, setSpreadType] = useState<SpreadType>("single");
   const [deckMode, setDeckModeState] = useState<DeckMode>(getDeckMode);
+  const changeDeckMode = useCallback((mode: DeckMode) => {
+    setDeckMode(mode);
+    setDeckModeState(mode);
+  }, []);
   const [primaryCard, setPrimaryCard] = useState<TarotCard | null>(null);
   const [echoCards, setEchoCards] = useState<TarotCard[]>([]);
   const [spreadCards, setSpreadCards] = useState<TarotCard[]>([]);
@@ -275,14 +281,27 @@ const OracleScreen: React.FC = () => {
           </Link>
           <Popover>
             <PopoverTrigger asChild>
-              <button
-                className="text-gold/60 hover:text-gold transition-colors"
-                title="Daily Notifications"
+              <Button
+                variant="ghost"
+                size="icon"
+                className="text-gold/60 hover:text-gold hover:bg-gold/10"
+                title="Settings"
+                aria-label="Settings"
               >
-                <Bell className="h-5 w-5" />
-              </button>
+                <Settings className="h-5 w-5" />
+              </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-80 bg-card border-border" align="end">
+            <PopoverContent className="w-80 max-w-[calc(100vw-2rem)] bg-card border-border space-y-5 max-h-[80vh] overflow-y-auto" align="end">
+              <h2 className="font-display text-gold">Settings</h2>
+              <div className="flex items-center justify-between gap-4 border-b border-border pb-5">
+                <label htmlFor="full-deck-mode" className="font-body text-foreground">
+                  Full deck mode
+                  <span className="block text-sm text-muted-foreground">
+                    {deckMode === "full" ? "Major + Minor Arcana · 78 cards" : "Major Arcana · 22 cards"}
+                  </span>
+                </label>
+                <Switch id="full-deck-mode" checked={deckMode === "full"} onCheckedChange={(checked) => changeDeckMode(checked ? "full" : "major")} />
+              </div>
               <NotificationSettings />
             </PopoverContent>
           </Popover>
@@ -417,20 +436,14 @@ const OracleScreen: React.FC = () => {
                 <SpreadSelector selected={spreadType} onSelect={setSpreadType} />
 
                 {/* Deck selector: Major Arcana (default) or full 78-card deck */}
-                <div role="radiogroup" aria-label="Deck" className="flex justify-center gap-2 font-display text-xs tracking-wider">
+                <RadioGroup value={deckMode} onValueChange={(value) => { if (value === "major" || value === "full") changeDeckMode(value); }} aria-label="Deck" className="flex flex-wrap justify-center gap-4 font-display text-sm">
                   {([["major", "Major Arcana · 22"], ["full", "Full deck · 78"]] as const).map(([m, label]) => (
-                    <button
-                      key={m}
-                      type="button"
-                      role="radio"
-                      aria-checked={deckMode === m}
-                      onClick={() => { setDeckMode(m); setDeckModeState(m); }}
-                      className={`px-3 py-1.5 rounded-full border transition-colors ${deckMode === m ? "border-gold text-gold bg-gold/10" : "border-gold/20 text-gold/50 hover:text-gold/80"}`}
-                    >
-                      {label}
-                    </button>
+                    <div key={m} className="flex items-center gap-2">
+                      <RadioGroupItem value={m} id={`deck-${m}`} />
+                      <label htmlFor={`deck-${m}`} className="cursor-pointer text-gold">{label}</label>
+                    </div>
                   ))}
-                </div>
+                </RadioGroup>
 
                 <button
                   onClick={handleProceedToCard}

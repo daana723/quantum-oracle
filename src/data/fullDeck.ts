@@ -19,7 +19,8 @@ const suitThemes = { wands: ["career", "change"], cups: ["love", "self"], swords
 const suitRulers = { wands: "Mars", cups: "Moon", swords: "Mercury", pentacles: "Saturn" } as const;
 
 export const minorAsTarot: TarotCard[] = minorArcana.map((m, i) => {
-  const p = getMinorProse(m.id)!;
+  const p = getMinorProse(m.id);
+  if (!p) throw new Error(`Missing Minor Arcana prose: ${m.id}`);
   const s = suitElements[m.suit];
   return {
     id: 100 + i,
