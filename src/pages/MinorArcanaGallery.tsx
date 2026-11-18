@@ -58,7 +58,7 @@ const MinorArcanaGallery: React.FC = () => {
               edition === e ? "border-gold bg-gold/15 text-gold" : "border-gold/30 text-gold/60 hover:text-gold"
             }`}
           >
-            {e === "original" ? "Original deck" : `Twilight edition (${twilightCardIds.size} new)`}
+            {e === "original" ? "Deck v2 · Warm parchment" : `Twilight drafts (${twilightCardIds.size})`}
           </button>
         ))}
       </div>

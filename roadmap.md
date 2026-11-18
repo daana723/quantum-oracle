@@ -1,4 +1,7 @@
 # Current tasks
+- [x] Activate the approved Deck v2 artwork for all 22 Major and 56 Minor cards.
+- [x] Verify Major-only and Full deck readings show the new artwork and correct card identities.
+- [ ] Commit and publish the Deck v2 update.
 - [x] Add synchronized Settings and oracle deck controls with remembered preference.
 - [x] Verify an actual Minor card reading and request publication of the full-deck build.
 - [x] Restore original artwork while preserving the newer deck for rollback.

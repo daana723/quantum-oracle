@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { getDeck, minorAsTarot, getDeckMode, setDeckMode } from "./fullDeck";
 import { majorArcana, selectCardWithIntent, selectEchoCards } from "./tarotCards";
+import { cardImages } from "@/assets/cards";
 
 vi.mock("@/lib/quantumEntropy", () => ({ randomInt: vi.fn(async () => 0) }));
 
@@ -15,7 +16,11 @@ describe("deck modes", () => {
     expect(getDeckMode()).toBe("major");
     expect(getDeck(getDeckMode())).toHaveLength(22);
   });
-  it("Major Arcana mode has 22 cards", () => expect(getDeck("major")).toHaveLength(22));
+  it("Major Arcana mode has 22 cards, each with active artwork", () => {
+    const major = getDeck("major");
+    expect(major).toHaveLength(22);
+    for (const card of major) expect(cardImages[card.id]).toBeTruthy();
+  });
   it("Full deck has 78 unique cards, each Minor with art and prose", () => {
     const full = getDeck("full");
     expect(full).toHaveLength(78);
