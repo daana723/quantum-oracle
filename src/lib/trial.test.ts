@@ -1,27 +1,60 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { hasAccess, recordReading, type TrialState } from "./trial";
+import {
+  daysRemaining,
+  hasAccess,
+  readingsRemaining,
+  recordReading,
+  redeemCode,
+  type TrialState,
+} from "./trial";
 
-describe("free public demo", () => {
+const freshTrial = (): TrialState => ({ startedAt: Date.now(), readingsUsed: 0, unlocked: false });
+
+describe("trial limits", () => {
   beforeEach(() => localStorage.clear());
 
-  it("allows reading after the former five-reading limit", () => {
-    const state: TrialState = { startedAt: Date.now(), readingsUsed: 5, unlocked: false };
+  it("starts with 7 days and 5 readings", () => {
+    const state = freshTrial();
+    expect(daysRemaining(state)).toBe(7);
+    expect(readingsRemaining(state)).toBe(5);
     expect(hasAccess(state)).toBe(true);
   });
 
-  it("allows reading after the former seven-day trial expires", () => {
+  it("locks readings after the five-reading budget is used", () => {
+    const state = { ...freshTrial(), readingsUsed: 5 };
+    expect(readingsRemaining(state)).toBe(0);
+    expect(hasAccess(state)).toBe(false);
+  });
+
+  it("locks readings after seven days even when no readings were used", () => {
+    const state = { ...freshTrial(), startedAt: Date.now() - 7 * 86_400_000 };
+    expect(daysRemaining(state)).toBe(0);
+    expect(hasAccess(state)).toBe(false);
+  });
+
+  it("consumes and saves exactly one reading per completed reading", () => {
+    const state = { ...freshTrial(), readingsUsed: 4 };
+    const next = recordReading(state);
+    expect(next.readingsUsed).toBe(5);
+    expect(hasAccess(next)).toBe(false);
+    expect(JSON.parse(localStorage.getItem("qv-trial-v1") ?? "null")).toEqual(next);
+  });
+
+  it("keeps an expired trial unlocked after a valid code and accepts case-insensitive input", () => {
     const state: TrialState = {
       startedAt: Date.now() - 8 * 86_400_000,
-      readingsUsed: 0,
+      readingsUsed: 5,
       unlocked: false,
     };
-    expect(hasAccess(state)).toBe(true);
+    const unlocked = redeemCode(state, "  veil-lifetime  ");
+    expect(unlocked?.unlocked).toBe(true);
+    expect(unlocked && hasAccess(unlocked)).toBe(true);
+    expect(JSON.parse(localStorage.getItem("qv-trial-v1") ?? "null").unlocked).toBe(true);
   });
 
-  it("does not consume a reading budget or change saved trial state", () => {
-    const state: TrialState = { startedAt: Date.now(), readingsUsed: 5, unlocked: false };
-    localStorage.setItem("qv-trial-v1", JSON.stringify(state));
-    expect(recordReading(state)).toEqual(state);
-    expect(JSON.parse(localStorage.getItem("qv-trial-v1") ?? "null")).toEqual(state);
+  it("rejects an unknown code without changing access", () => {
+    const state = freshTrial();
+    expect(redeemCode(state, "NOT-A-CODE")).toBeNull();
+    expect(localStorage.getItem("qv-trial-v1")).toBeNull();
   });
 });

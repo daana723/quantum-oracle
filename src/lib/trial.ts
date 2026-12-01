@@ -4,8 +4,8 @@
 
 const STORAGE_KEY = "qv-trial-v1";
 
-/** Public feedback demo: no countdown, reading budget, or code required. */
-export const PUBLIC_DEMO = true;
+/** Set true only for an open public demo with no trial gate. */
+export const PUBLIC_DEMO = false;
 
 export const TRIAL_DAYS = 7;
 export const TRIAL_READINGS = 5;

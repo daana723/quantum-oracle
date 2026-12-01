@@ -24,14 +24,11 @@ export function useTrial() {
   }, []);
 
   const unlockWithCode = useCallback((code: string) => {
-    let ok = false;
-    setTrial((prev) => {
-      const next = redeemCode(prev, code);
-      ok = next !== null;
-      return next ?? prev;
-    });
-    return ok;
-  }, []);
+    const next = redeemCode(trial, code);
+    if (!next) return false;
+    setTrial(next);
+    return true;
+  }, [trial]);
 
   return {
     trial,

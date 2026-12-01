@@ -1,4 +1,6 @@
 # Current tasks
+- [x] Restore and verify the 7-day / 5-reading trial, lock, and unlock flow.
+- [x] Save all work for GitHub sync; identify any connection step only the user can complete.
 - [x] Activate the approved Deck v2 artwork for all 22 Major and 56 Minor cards.
 - [x] Verify Major-only and Full deck readings show the new artwork and correct card identities.
 - [x] Commit and request publication of the Deck v2 update.
