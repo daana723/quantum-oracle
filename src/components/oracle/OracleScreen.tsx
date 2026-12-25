@@ -514,12 +514,9 @@ const OracleScreen: React.FC = () => {
                   const isCenterCard = i === Math.floor(getCardCount(spreadType) / 2);
                   return (
                     <div key={i} className="flex flex-col items-center gap-1">
-                      <div
-                        onClick={isCenterCard ? handleCardClick : undefined}
-                        className={isCenterCard ? "cursor-pointer" : "opacity-50"}
-                      >
+                      <div className={isCenterCard ? undefined : "opacity-50"}>
                         <CardBack
-                          onClick={isCenterCard ? handleCardClick : () => {}}
+                          onClick={isCenterCard ? handleCardClick : undefined}
                           isAnimating={state === "collapsing"}
                           size={isCenterCard ? "full" : "small"}
                         />

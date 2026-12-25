@@ -1,7 +1,8 @@
 import React from "react";
 
 interface CardBackProps {
-  onClick: () => void;
+  /** Omit for decorative cards that cannot be drawn. */
+  onClick?: () => void;
   isAnimating: boolean;
   size?: "full" | "small";
 }
@@ -11,11 +12,26 @@ const CardBack: React.FC<CardBackProps> = ({ onClick, isAnimating, size = "full"
   const sizeClasses = isSmall
     ? "w-32 h-48 md:w-36 md:h-54"
     : "w-64 h-96 md:w-72 md:h-[432px]";
+  const activate = !isAnimating ? onClick : undefined;
   return (
     <div
-      onClick={!isAnimating ? onClick : undefined}
+      {...(onClick
+        ? {
+            role: "button",
+            tabIndex: 0,
+            "aria-label": "Reveal your card",
+            "aria-disabled": isAnimating,
+          }
+        : { "aria-hidden": true })}
+      onClick={activate}
+      onKeyDown={(e) => {
+        if (!activate || e.repeat || (e.key !== "Enter" && e.key !== " ")) return;
+        e.preventDefault(); // stop Space from scrolling the page
+        activate();
+      }}
       className={`
-        relative ${sizeClasses} cursor-pointer
+        relative ${sizeClasses} ${onClick ? "cursor-pointer" : ""} rounded-lg
+        focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold
         transform transition-all duration-300
         ${!isAnimating ? "hover:scale-105 hover:glow-gold-intense" : ""}
         ${isAnimating ? "animate-wave-collapse" : "animate-gentle-pulse"}
