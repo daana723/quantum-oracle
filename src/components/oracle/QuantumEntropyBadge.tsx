@@ -60,8 +60,8 @@ const QuantumEntropyBadge: React.FC<QuantumEntropyBadgeProps> = ({
             randomness, not a software pseudo-random sequence.
           </p>
           <p>
-            Bytes are fetched in advance and held in memory, so a draw never waits
-            on the network. If the pool runs dry offline, your device's own
+            Numbers are fetched in advance and stored on your device, so a draw never
+            waits on the network. If the stored numbers run out, your device's own
             cryptographic randomness is used instead and the label says so.
           </p>
           <p className="text-gold/60 italic text-xs">

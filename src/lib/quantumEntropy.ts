@@ -1,51 +1,85 @@
-// Quantum entropy pool — sources random bytes from the ANU QRNG (quantum vacuum
-// fluctuations) via a backend function, cached in memory. Falls back silently to
-// the browser's cryptographic RNG when the pool is empty and the fetch fails.
+// Quantum entropy pool: random bytes from the ANU QRNG (quantum vacuum
+// fluctuations), fetched in the background and stored on the device so they
+// survive reloads and work offline. A draw never waits for the network: when the
+// pool is empty it uses the browser's cryptographic RNG and reports "local".
 
 import { supabase } from "@/integrations/supabase/client";
 
 export type EntropySource = "quantum" | "local";
 
+const STORAGE_KEY = "qv-entropy-v1";
 const POOL_TARGET = 512; // bytes fetched per refill
 const REFILL_THRESHOLD = 64; // refill when fewer bytes than this remain
+const REFILL_TIMEOUT_MS = 10_000;
+const RETRY_AFTER_MS = 5 * 60_000; // wait this long after a failed refill
 
-let pool: number[] = [];
+let memoryPool: number[] = []; // used only when storage is unavailable
 let refilling: Promise<void> | null = null;
+let retryAt = 0;
 let lastSource: EntropySource = "local";
+
+const isByte = (b: unknown): b is number =>
+  typeof b === "number" && Number.isInteger(b) && b >= 0 && b <= 255;
+
+// Storage is read on every use so two open tabs do not spend the same bytes.
+function readPool(): number[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw === null) return memoryPool;
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter(isByte) : [];
+  } catch {
+    return memoryPool;
+  }
+}
+
+function writePool(pool: number[]): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(pool));
+    memoryPool = [];
+  } catch {
+    memoryPool = pool;
+    // Drop the older stored copy, or its spent bytes would be used again.
+    try { localStorage.removeItem(STORAGE_KEY); } catch { /* storage blocked */ }
+  }
+}
 
 /** Entropy source used for the most recently consumed random value. */
 export function getLastEntropySource(): EntropySource {
   return lastSource;
 }
 
-async function refill(): Promise<void> {
-  if (refilling) return refilling;
-
-  refilling = (async () => {
-    try {
-      const { data, error } = await supabase.functions.invoke("quantum-entropy", {
-        body: { length: POOL_TARGET },
-      });
-      if (error) return;
-      const bytes = (data as { data?: unknown })?.data;
-      if (Array.isArray(bytes) && bytes.length > 0) {
-        pool = pool.concat(
-          bytes.filter((b): b is number => typeof b === "number" && b >= 0 && b <= 255),
-        );
-      }
-    } catch {
-      // Silent — local fallback covers it.
-    } finally {
-      refilling = null;
-    }
-  })();
-
-  return refilling;
+async function fetchQuantumBytes(): Promise<number[]> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error("Entropy request timed out")), REFILL_TIMEOUT_MS);
+  });
+  try {
+    const { data, error } = await Promise.race([
+      supabase.functions.invoke("quantum-entropy", { body: { length: POOL_TARGET } }),
+      timeout,
+    ]);
+    const bytes = (data as { data?: unknown } | null)?.data;
+    return !error && Array.isArray(bytes) ? bytes.filter(isByte) : [];
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
-/** Warm the pool in the background. Safe to call repeatedly. */
+/** Top up the stored pool in the background. Safe to call repeatedly. */
 export function primeEntropyPool(): void {
-  if (pool.length < REFILL_THRESHOLD) void refill();
+  if (refilling || Date.now() < retryAt || readPool().length >= REFILL_THRESHOLD) return;
+
+  refilling = fetchQuantumBytes()
+    .then((bytes) => {
+      if (bytes.length > 0) writePool(readPool().concat(bytes));
+      else retryAt = Date.now() + RETRY_AFTER_MS;
+    })
+    .finally(() => {
+      refilling = null;
+    });
 }
 
 function localBytes(count: number): number[] {
@@ -54,21 +88,16 @@ function localBytes(count: number): number[] {
   return Array.from(buf);
 }
 
-/** Take `count` bytes, preferring quantum entropy. Never throws, never blocks a draw. */
+/** Take `count` bytes, preferring stored quantum entropy. Never waits for the network. */
 export async function takeBytes(count: number): Promise<{ bytes: number[]; source: EntropySource }> {
-  if (pool.length < count) {
-    await refill();
-  }
+  const pool = readPool();
+  const enough = pool.length >= count;
+  const bytes = enough ? pool.slice(0, count) : localBytes(count);
+  if (enough) writePool(pool.slice(count));
 
-  if (pool.length >= count) {
-    const bytes = pool.splice(0, count);
-    lastSource = "quantum";
-    if (pool.length < REFILL_THRESHOLD) void refill();
-    return { bytes, source: "quantum" };
-  }
-
-  lastSource = "local";
-  return { bytes: localBytes(count), source: "local" };
+  lastSource = enough ? "quantum" : "local";
+  primeEntropyPool();
+  return { bytes, source: lastSource };
 }
 
 /**
@@ -105,5 +134,5 @@ export async function randomFloat(): Promise<number> {
 
 /** True once quantum bytes are buffered and ready for the next draw. */
 export function isQuantumPoolReady(): boolean {
-  return pool.length > 0;
+  return readPool().length > 0;
 }
