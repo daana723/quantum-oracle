@@ -14,7 +14,6 @@ import HistoryDrawer from "@/components/oracle/HistoryDrawer";
 import InstallBanner from "@/components/oracle/InstallBanner";
 import GuidedMeditation from "@/components/oracle/GuidedMeditation";
 import HowItsBuilt from "@/components/oracle/HowItsBuilt";
-import NotificationSettings from "@/components/oracle/NotificationSettings";
 import {
   Dialog,
   DialogContent,
@@ -293,7 +292,7 @@ const OracleScreen: React.FC = () => {
             </PopoverTrigger>
             <PopoverContent className="w-80 max-w-[calc(100vw-2rem)] bg-card border-border space-y-5 max-h-[80vh] overflow-y-auto" align="end">
               <h2 className="font-display text-gold">Settings</h2>
-              <div className="flex items-center justify-between gap-4 border-b border-border pb-5">
+              <div className="flex items-center justify-between gap-4">
                 <label htmlFor="full-deck-mode" className="font-body text-foreground">
                   Full deck mode
                   <span className="block text-sm text-muted-foreground">
@@ -302,7 +301,6 @@ const OracleScreen: React.FC = () => {
                 </label>
                 <Switch id="full-deck-mode" checked={deckMode === "full"} onCheckedChange={(checked) => changeDeckMode(checked ? "full" : "major")} />
               </div>
-              <NotificationSettings />
             </PopoverContent>
           </Popover>
           <h1 className="font-display text-lg md:text-xl text-gold-gradient tracking-widest">
