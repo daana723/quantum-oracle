@@ -87,7 +87,7 @@ const SpreadReadingDisplay: React.FC<SpreadReadingDisplayProps> = ({
   };
 
   const renderLinearLayout = () => (
-    <div className="flex items-start justify-center gap-3 md:gap-6 w-full">
+    <div className="flex flex-wrap md:flex-nowrap items-start justify-center gap-3 md:gap-6 w-full">
       {cards.map((_, i) => renderCardSlot(i))}
     </div>
   );
@@ -148,7 +148,7 @@ const SpreadReadingDisplay: React.FC<SpreadReadingDisplayProps> = ({
       </div>
 
       {/* Right: Staff (cards 6-9), bottom to top */}
-      <div className="flex md:flex-col-reverse items-center gap-2 md:gap-3">
+      <div className="flex flex-wrap md:flex-nowrap md:flex-col-reverse items-center justify-center gap-2 md:gap-3">
         {[6, 7, 8, 9].map((i) => renderCardSlot(i))}
       </div>
     </div>

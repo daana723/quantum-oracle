@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import { SITE_URL } from "@/lib/site";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ArrowLeft, User, Sparkles } from "lucide-react";
@@ -75,7 +76,7 @@ const BirthChart: React.FC = () => {
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="Birth Chart Calculator — Victorian Quantum Veil" />
         <meta name="twitter:description" content="Calculate your cosmic triad and discover your resonant tarot cards." />
-        <link rel="canonical" href="/birth-chart" />
+        <link rel="canonical" href={`${SITE_URL}/birth-chart`} />
       </Helmet>
 
       <div className="min-h-screen bg-cosmic bg-nebula-overlay bg-vignette flex flex-col relative">

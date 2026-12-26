@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import { SITE_URL } from "@/lib/site";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
@@ -93,7 +94,7 @@ const LunarCalendar: React.FC = () => {
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="Lunar Calendar — Victorian Quantum Veil" />
         <meta name="twitter:description" content="Monthly moon phase calendar with optimal reading days and planetary hour tracking." />
-        <link rel="canonical" href="/lunar-calendar" />
+        <link rel="canonical" href={`${SITE_URL}/lunar-calendar`} />
       </Helmet>
 
       <div className="min-h-screen bg-cosmic bg-nebula-overlay bg-vignette flex flex-col relative">
@@ -126,13 +127,13 @@ const LunarCalendar: React.FC = () => {
         <main className="flex-1 flex flex-col items-center px-4 pb-12 relative z-10">
           {/* Month navigation */}
           <div className="flex items-center gap-4 mb-6 animate-fade-in-up">
-            <button onClick={prevMonth} className="text-gold/60 hover:text-gold transition-colors p-1">
+            <button onClick={prevMonth} aria-label="Previous month" className="text-gold/60 hover:text-gold transition-colors p-1">
               <ChevronLeft className="w-5 h-5" />
             </button>
             <h2 className="font-display text-lg text-gold/90 tracking-wider min-w-[200px] text-center">
               {monthName}
             </h2>
-            <button onClick={nextMonth} className="text-gold/60 hover:text-gold transition-colors p-1">
+            <button onClick={nextMonth} aria-label="Next month" className="text-gold/60 hover:text-gold transition-colors p-1">
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>

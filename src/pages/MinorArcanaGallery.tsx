@@ -42,7 +42,7 @@ const MinorArcanaGallery: React.FC = () => {
         <h1 className="font-display text-2xl text-gold">Minor Arcana — Private Collection</h1>
         <button
           onClick={() => navigate("/")}
-          className="text-sm text-gold/60 hover:text-gold border border-gold/30 px-4 py-2 rounded-full"
+          className="text-sm text-gold/80 hover:text-gold border border-gold/30 px-4 py-2 rounded-full"
         >
           ← Back
         </button>
@@ -55,7 +55,7 @@ const MinorArcanaGallery: React.FC = () => {
             onClick={() => chooseEdition(e)}
             aria-pressed={edition === e}
             className={`text-sm px-4 py-2 rounded-full border transition-colors ${
-              edition === e ? "border-gold bg-gold/15 text-gold" : "border-gold/30 text-gold/60 hover:text-gold"
+              edition === e ? "border-gold bg-gold/15 text-gold" : "border-gold/30 text-gold/80 hover:text-gold"
             }`}
           >
             {e === "original" ? "Deck v2 · Warm parchment" : `Twilight drafts (${twilightCardIds.size})`}

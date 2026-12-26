@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useEffect } from "react";
+import { SITE_URL } from "@/lib/site";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { History, Info, Sparkles, Sun, BarChart3, Moon, User, LayoutGrid, Calendar, Settings, Download } from "lucide-react";
@@ -166,7 +167,7 @@ const OracleScreen: React.FC = () => {
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="Victorian Quantum Veil — Tarot Oracle" />
       <meta name="twitter:description" content="Draw a card from the quantum veil. Explore cosmic weather & planetary resonance." />
-      <link rel="canonical" href="/" />
+      <link rel="canonical" href={`${SITE_URL}/`} />
       <script type="application/ld+json">{JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebApplication",
@@ -207,7 +208,7 @@ const OracleScreen: React.FC = () => {
       </div>
 
       {/* Header */}
-      <header className="relative z-20 px-4 py-4 md:py-6 flex items-center justify-between">
+      <header className="relative z-20 px-4 py-4 md:py-6 flex items-start md:items-center justify-between">
         <HistoryDrawer
           readings={readings}
           onDeleteReading={deleteReading}
@@ -217,57 +218,59 @@ const OracleScreen: React.FC = () => {
             variant="ghost"
             size="icon"
             className="text-gold/60 hover:text-gold hover:bg-gold/10"
+            title="Reading history"
+            aria-label="Reading history"
           >
             <History className="h-5 w-5" />
           </Button>
         </HistoryDrawer>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center md:gap-1">
           <Link
             to="/gallery"
-            className="text-gold/60 hover:text-gold transition-colors"
+            className="p-1 text-gold/60 hover:text-gold transition-colors"
             title="Card Gallery"
           >
             <LayoutGrid className="h-5 w-5" />
           </Link>
           <Link
             to="/patterns"
-            className="text-gold/60 hover:text-gold transition-colors"
+            className="p-1 text-gold/60 hover:text-gold transition-colors"
             title="Pattern Analytics"
           >
             <BarChart3 className="h-5 w-5" />
           </Link>
           <Link
             to="/lunar-calendar"
-            className="text-gold/60 hover:text-gold transition-colors"
+            className="p-1 text-gold/60 hover:text-gold transition-colors"
             title="Lunar Calendar"
           >
             <Moon className="h-5 w-5" />
           </Link>
           <Link
             to="/birth-chart"
-            className="text-gold/60 hover:text-gold transition-colors"
+            className="p-1 text-gold/60 hover:text-gold transition-colors"
             title="Birth Chart"
           >
             <User className="h-5 w-5" />
           </Link>
           <Link
             to="/daily"
-            className="text-gold/60 hover:text-gold transition-colors"
+            className="p-1 text-gold/60 hover:text-gold transition-colors"
             title="Daily Oracle"
           >
             <Sun className="h-5 w-5" />
           </Link>
           <Link
             to="/rituals"
-            className="text-gold/60 hover:text-gold transition-colors"
+            className="p-1 text-gold/60 hover:text-gold transition-colors"
             title="Ritual Calendar"
           >
             <Calendar className="h-5 w-5" />
           </Link>
           <Link
             to="/install"
-            className="text-gold/60 hover:text-gold transition-colors"
+            className="p-1 text-gold/60 hover:text-gold transition-colors"
             title="Install App"
           >
             <Download className="h-5 w-5" />
@@ -297,7 +300,7 @@ const OracleScreen: React.FC = () => {
               </div>
             </PopoverContent>
           </Popover>
-          <h1 className="font-display text-lg md:text-xl text-gold-gradient tracking-widest">
+          <h1 className="order-first w-full py-1.5 text-center md:order-none md:w-auto md:py-0 md:pl-1 font-display text-lg md:text-xl text-gold-gradient tracking-widest">
             <span className="md:hidden">Quantum Veil</span>
             <span className="hidden md:inline">Victorian Quantum Veil</span>
           </h1>
@@ -309,6 +312,8 @@ const OracleScreen: React.FC = () => {
               variant="ghost"
               size="icon"
               className="text-gold/60 hover:text-gold hover:bg-gold/10"
+              title="About this oracle"
+              aria-label="About this oracle"
             >
               <Info className="h-5 w-5" />
             </Button>

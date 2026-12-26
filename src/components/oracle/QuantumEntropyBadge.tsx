@@ -26,7 +26,7 @@ const QuantumEntropyBadge: React.FC<QuantumEntropyBadgeProps> = ({
       <PopoverTrigger asChild>
         <button
           type="button"
-          aria-label="About the randomness source"
+          title="About the randomness source"
           className={`
             inline-flex items-center gap-2 rounded-full
             border px-3 py-1.5 font-body text-xs tracking-wide

@@ -1,4 +1,5 @@
 import React, { useMemo } from "react";
+import { SITE_URL } from "@/lib/site";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
@@ -77,7 +78,7 @@ const CardDetail: React.FC = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />
-        <link rel="canonical" href={`/cards/${interpretation.slug}`} />
+        <link rel="canonical" href={`${SITE_URL}/cards/${interpretation.slug}`} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 

@@ -1,4 +1,5 @@
 import React, { useCallback } from "react";
+import { SITE_URL } from "@/lib/site";
 import { Helmet } from "react-helmet-async";
 import { Link, useNavigate } from "react-router-dom";
 import { Download } from "lucide-react";
@@ -40,7 +41,7 @@ const CardGallery: React.FC = () => {
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="Major Arcana Gallery — Victorian Quantum Veil" />
       <meta name="twitter:description" content="Browse all 22 Major Arcana tarot cards with original artwork and detailed interpretations." />
-      <link rel="canonical" href="/gallery" />
+      <link rel="canonical" href={`${SITE_URL}/gallery`} />
       <script type="application/ld+json">{JSON.stringify({
         "@context": "https://schema.org",
         "@type": "CollectionPage",
@@ -54,7 +55,7 @@ const CardGallery: React.FC = () => {
         <h1 className="font-display text-2xl text-gold">All 22 Major Arcana</h1>
         <button
           onClick={() => navigate("/")}
-          className="text-sm text-gold/60 hover:text-gold border border-gold/30 px-4 py-2 rounded-full"
+          className="text-sm text-gold/80 hover:text-gold border border-gold/30 px-4 py-2 rounded-full"
         >
           ← Back
         </button>

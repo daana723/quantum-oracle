@@ -1,4 +1,5 @@
 import React from "react";
+import { SITE_URL } from "@/lib/site";
 import { Link } from "react-router-dom";
 import { ArrowLeft, BarChart3, Flame, Droplets, Wind, Mountain, Sparkles } from "lucide-react";
 import { Helmet } from "react-helmet-async";
@@ -71,7 +72,7 @@ const PatternAnalytics: React.FC = () => {
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="Pattern Analytics — Victorian Quantum Veil" />
         <meta name="twitter:description" content="Track recurring cards, elements, and themes across your tarot reading history." />
-        <link rel="canonical" href="/patterns" />
+        <link rel="canonical" href={`${SITE_URL}/patterns`} />
       </Helmet>
 
       <div className="min-h-screen bg-cosmic bg-nebula-overlay bg-vignette">
@@ -79,7 +80,8 @@ const PatternAnalytics: React.FC = () => {
         <header className="relative z-20 px-4 py-4 md:py-6 flex items-center gap-3">
           <Link
             to="/"
-            className="text-gold/60 hover:text-gold transition-colors"
+            aria-label="Back to the oracle"
+            className="p-1 text-gold/60 hover:text-gold transition-colors"
           >
             <ArrowLeft className="h-5 w-5" />
           </Link>
