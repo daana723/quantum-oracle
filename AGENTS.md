@@ -9,3 +9,4 @@
 - Readings default to the 22 Major Arcana; an opt-in full 78-card deck lives in data/fullDeck (Minor ids start at 100) so the Major-only experience stays the untouched backup.
 - Settings and the oracle deck selector share one persisted deck preference and state update, so either control immediately selects the same reading deck without rebuilding.
 - Preserve the warm-parchment deck in Git revision 9aab88e and the existing full-deck review archive; original artwork is recoverable from 794777a's parent, so either visual edition can be restored without regeneration.
+- Register only the generated Workbox service worker (sw.js). A second worker at scope / replaces it on every visit, which shows a false update message and can break offline use.
