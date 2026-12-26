@@ -6,7 +6,6 @@ import PlanetaryResonance from "./PlanetaryResonance";
 import CosmicWeatherPanel from "./CosmicWeatherPanel";
 import QuantumAstrologyWidget from "./QuantumAstrologyWidget";
 import ShareableReading from "./ShareableReading";
-import KofiButton from "./KofiButton";
 import CardSymbolismPanel from "./CardSymbolismPanel";
 import ContextualSummaryPanel from "./ContextualSummaryPanel";
 
@@ -165,11 +164,6 @@ const ReadingDisplay: React.FC<ReadingDisplayProps> = ({
         >
           ✧ New Observation ✧
         </button>
-      </div>
-
-      {/* Ko-fi tip jar */}
-      <div className="mt-4 animate-fade-in-up" style={{ animationDelay: "2s" }}>
-        <KofiButton />
       </div>
     </div>
   );
