@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import { SITE_URL } from "@/lib/site";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
@@ -40,7 +41,7 @@ const RitualCalendar: React.FC = () => {
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="Ritual Calendar — Victorian Quantum Veil" />
         <meta name="twitter:description" content="Solstices, equinoxes, retrogrades, and sabbats mapped to tarot spreads and themes." />
-        <link rel="canonical" href="/rituals" />
+        <link rel="canonical" href={`${SITE_URL}/rituals`} />
       </Helmet>
 
       <div className="min-h-screen bg-cosmic bg-nebula-overlay bg-vignette relative">
@@ -77,11 +78,11 @@ const RitualCalendar: React.FC = () => {
 
           {/* Year nav */}
           <div className="flex items-center justify-center gap-4 mb-8">
-            <button onClick={() => setViewYear((y) => y - 1)} className="text-gold/60 hover:text-gold">
+            <button onClick={() => setViewYear((y) => y - 1)} aria-label="Previous year" className="p-1 text-gold/60 hover:text-gold">
               <ChevronLeft className="w-5 h-5" />
             </button>
             <span className="font-display text-xl text-gold tracking-wider">{viewYear}</span>
-            <button onClick={() => setViewYear((y) => y + 1)} className="text-gold/60 hover:text-gold">
+            <button onClick={() => setViewYear((y) => y + 1)} aria-label="Next year" className="p-1 text-gold/60 hover:text-gold">
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>

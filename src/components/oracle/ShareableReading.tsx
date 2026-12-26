@@ -1,4 +1,5 @@
 import React, { useRef, useCallback } from "react";
+import { SITE_HOST } from "@/lib/site";
 import { Download, Share2 } from "lucide-react";
 import type { TarotCard } from "@/data/tarotCards";
 import { cardImages } from "@/assets/cards";
@@ -199,7 +200,7 @@ const ShareableReading: React.FC<ShareableReadingProps> = ({ primaryCard, echoCa
     // Footer
     ctx.fillStyle = "rgba(212, 175, 55, 0.3)";
     ctx.font = "14px serif";
-    ctx.fillText("victorianquantumveil.app", w / 2, h - 30);
+    ctx.fillText(SITE_HOST, w / 2, h - 30);
 
     // Bottom decorative line
     ctx.strokeStyle = "rgba(212, 175, 55, 0.4)";

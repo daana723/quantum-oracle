@@ -1,4 +1,5 @@
 import jsPDF from "jspdf";
+import { SITE_HOST } from "@/lib/site";
 import type { TarotCard } from "@/data/tarotCards";
 import { getCurrentCosmicWeather, elementInfo, getPlanetaryResonance } from "@/data/cosmicWeather";
 import { cardInterpretations } from "@/data/cardInterpretations";
@@ -213,7 +214,7 @@ export async function generateReadingPdf(
   doc.line(30, 285, w - 30, 285);
   doc.setFontSize(7);
   doc.setTextColor(...muted);
-  doc.text("victorianquantumveil.app", w / 2, 291, { align: "center" });
+  doc.text(SITE_HOST, w / 2, 291, { align: "center" });
 
   // Save
   doc.save(`reading-${primaryCard.name.toLowerCase().replace(/\s+/g, "-")}.pdf`);

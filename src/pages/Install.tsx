@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
+import { SITE_URL } from "@/lib/site";
 import { Helmet } from "react-helmet-async";
 import { Download, Smartphone, CheckCircle, Share, MoreVertical, Monitor, Globe } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -93,7 +94,7 @@ const Install: React.FC = () => {
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="Install Quantum Veil" />
         <meta name="twitter:description" content="Install the Victorian Quantum Veil oracle as a progressive web app." />
-        <link rel="canonical" href="/install" />
+        <link rel="canonical" href={`${SITE_URL}/install`} />
       </Helmet>
       <div className="min-h-screen bg-cosmic bg-nebula-overlay bg-vignette flex flex-col items-center px-4 py-12 relative">
         <div className="max-w-lg w-full space-y-8">

@@ -1,4 +1,5 @@
 import React, { useMemo } from "react";
+import { SITE_URL } from "@/lib/site";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Calendar, Sparkles } from "lucide-react";
@@ -48,7 +49,7 @@ const DailyOracle: React.FC = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`Daily Oracle — ${card.name}`} />
         <meta name="twitter:description" content={`Today's cosmic oracle: ${card.name}. Explore the card's meaning and cosmic weather.`} />
-        <link rel="canonical" href="/daily" />
+        <link rel="canonical" href={`${SITE_URL}/daily`} />
         <script type="application/ld+json">{JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Article",
